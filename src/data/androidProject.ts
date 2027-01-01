@@ -382,7 +382,7 @@ dependencies {
     <string name="status_listening_to_user">Listening to User</string>
     <string name="status_processing">Processing</string>
     <string name="status_speaking">Speaking</string>
-    <string name="wake_greeting">जी, मैं सुन रही हूँ। बोलिए।</string>
+    <string name="wake_greeting">जी बाबू, मैं सुन रही हूँ। बोलिए जान।</string>
     <string name="start_wake_word">Start Wake Word</string>
     <string name="stop_wake_word">Stop Wake Word</string>
     <string name="notif_channel_name">SONA AI Wake Word</string>
@@ -2652,7 +2652,7 @@ fun HomeScreen(
             Text(
                 text = when (state.assistantState) {
                     AssistantState.HELLO_SONA_DETECTED -> "Ji Babu, main sun rahi hoon. Boliye jaan."
-                    else -> state.interimTranscript.ifBlank { latestReply ?: "Say \"Hello Sona\" or tap Start Listening." }
+                    else -> state.interimTranscript.ifBlank { latestReply ?: "Say \\"Hello Sona\\" or tap Start Listening." }
                 },
                 color = SoftIceText,
                 fontSize = 15.sp,
@@ -2947,9 +2947,9 @@ fun VoiceScreen(
             Text(
                 text = when (state.assistantState) {
                     AssistantState.HELLO_SONA_DETECTED -> "Ji Babu, main sun rahi hoon. Boliye jaan."
-                    AssistantState.WAITING_FOR_HELLO_SONA -> state.interimTranscript.ifBlank { "Waiting for \"Hello Sona\"…" }
+                    AssistantState.WAITING_FOR_HELLO_SONA -> state.interimTranscript.ifBlank { "Waiting for \\"Hello Sona\\"…" }
                     AssistantState.LISTENING_TO_USER -> state.interimTranscript.ifBlank { "Listening to User…" }
-                    else -> state.messages.lastOrNull { !it.isUser }?.text ?: "Tap Start Wake Word for \"Hello Sona\" or use Start Listening below."
+                    else -> state.messages.lastOrNull { !it.isUser }?.text ?: "Tap Start Wake Word for \\"Hello Sona\\" or use Start Listening below."
                 },
                 color = SoftIceText,
                 textAlign = TextAlign.Center

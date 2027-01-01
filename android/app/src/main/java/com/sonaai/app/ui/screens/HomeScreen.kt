@@ -94,7 +94,7 @@ fun HomeScreen(
             Text(
                 text = when (state.assistantState) {
                     AssistantState.HELLO_SONA_DETECTED -> "Ji Babu, main sun rahi hoon. Boliye jaan."
-                    else -> state.interimTranscript.ifBlank { latestReply ?: "Say "Hello Sona" or tap Start Listening." }
+                    else -> state.interimTranscript.ifBlank { latestReply ?: "Say \"Hello Sona\" or tap Start Listening." }
                 },
                 color = SoftIceText,
                 fontSize = 15.sp,

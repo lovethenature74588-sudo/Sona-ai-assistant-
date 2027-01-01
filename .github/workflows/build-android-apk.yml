@@ -29,10 +29,11 @@ jobs:
       - name: Ensure Android SDK 35 & licenses
         shell: bash
         run: |
-          SDK_MANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SDK_MANAGER="${SDK_DIR}/cmdline-tools/latest/bin/sdkmanager"
           if [ -x "$SDK_MANAGER" ]; then
             yes | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
-            "$SDK_MANAGER" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+            "$SDK_MANAGER" "platforms;android-35" "build-tools;35.0.0" > /dev/null || true
           else
             echo "Android cmdline-tools not found at $SDK_MANAGER; relying on preinstalled SDK."
           fi
@@ -46,10 +47,12 @@ jobs:
         env:
           BACKEND_BASE_URL: ${{ vars.BACKEND_BASE_URL || 'https://ais-pre-hdw3mthdhvoectqscifd5z-207713786973.asia-northeast1.run.app' }}
         run: |
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           cat > android/local.properties <<EOF
-          sdk.dir=${ANDROID_HOME}
+          sdk.dir=${SDK_DIR}
           BACKEND_BASE_URL=${BACKEND_BASE_URL}
           EOF
+          echo "Configured sdk.dir=${SDK_DIR}"
           echo "Configured BACKEND_BASE_URL=${BACKEND_BASE_URL}"
 
       - name: Build Debug APK

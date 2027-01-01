@@ -96,9 +96,9 @@ fun VoiceScreen(
             Text(
                 text = when (state.assistantState) {
                     AssistantState.HELLO_SONA_DETECTED -> "Ji Babu, main sun rahi hoon. Boliye jaan."
-                    AssistantState.WAITING_FOR_HELLO_SONA -> state.interimTranscript.ifBlank { "Waiting for "Hello Sona"…" }
+                    AssistantState.WAITING_FOR_HELLO_SONA -> state.interimTranscript.ifBlank { "Waiting for \"Hello Sona\"…" }
                     AssistantState.LISTENING_TO_USER -> state.interimTranscript.ifBlank { "Listening to User…" }
-                    else -> state.messages.lastOrNull { !it.isUser }?.text ?: "Tap Start Wake Word for "Hello Sona" or use Start Listening below."
+                    else -> state.messages.lastOrNull { !it.isUser }?.text ?: "Tap Start Wake Word for \"Hello Sona\" or use Start Listening below."
                 },
                 color = SoftIceText,
                 textAlign = TextAlign.Center
