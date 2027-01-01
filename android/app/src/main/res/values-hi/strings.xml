@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">SONA AI</string>
+    <string name="splash_subtitle">आपकी स्मार्ट वॉइस असिस्टेंट</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_chat">चैट</string>
+    <string name="nav_voice">वॉइस</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="status_wake_off">Wake Word OFF</string>
+    <string name="status_waiting_for_wake">Waiting for Hello Sona</string>
+    <string name="status_wake_detected">Hello Sona Detected</string>
+    <string name="status_listening_to_user">Listening to User</string>
+    <string name="status_processing">Processing</string>
+    <string name="status_speaking">Speaking</string>
+    <string name="wake_greeting">जी बाबू, मैं सुन रही हूँ। बोलिए जान।</string>
+    <string name="start_wake_word">Start Wake Word</string>
+    <string name="stop_wake_word">Stop Wake Word</string>
+    <string name="notif_channel_name">SONA AI Wake Word</string>
+    <string name="notif_listening_title">Listening Active · Waiting for Hello Sona</string>
+    <string name="notif_listening_body">माइक्रोफ़ोन सत्र सक्रिय है (Speech-Recognition Fallback)।</string>
+    <string name="notif_locked_body">स्क्रीन लॉक है। Android अनुमति देने पर ही वेक वर्ड चलेगा।</string>
+    <string name="notif_paused_title">SONA AI असिस्टेंट रुका हुआ है</string>
+    <string name="notif_paused_body">माइक्रोफ़ोन बंद है। जारी रखने के लिए Start Listening दबाएँ।</string>
+    <string name="input_placeholder">SONA AI को संदेश लिखें…</string>
+    <string name="start_listening">सुनना शुरू करें</string>
+    <string name="stop_listening">सुनना बंद करें</string>
+    <string name="mute_voice">आवाज़ म्यूट करें</string>
+    <string name="unmute_voice">आवाज़ चालू करें</string>
+    <string name="reboot_inactive_notice">फ़ोन रीस्टार्ट हुआ है। गोपनीयता के लिए माइक्रोफ़ोन बंद है। फिर से चालू करने के लिए Start Wake Word दबाएँ।</string>
+</resources>

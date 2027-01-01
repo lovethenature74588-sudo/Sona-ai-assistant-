@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">SONA AI</string>
+    <string name="splash_subtitle">Your intelligent voice companion</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_voice">Voice</string>
+    <string name="nav_settings">Settings</string>
+    <string name="status_wake_off">Wake Word OFF</string>
+    <string name="status_waiting_for_wake">Waiting for Hello Sona</string>
+    <string name="status_wake_detected">Hello Sona Detected</string>
+    <string name="status_listening_to_user">Listening to User</string>
+    <string name="status_processing">Processing</string>
+    <string name="status_speaking">Speaking</string>
+    <string name="wake_greeting">Ji Babu, main sun rahi hoon. Boliye jaan.</string>
+    <string name="start_wake_word">Start Wake Word</string>
+    <string name="stop_wake_word">Stop Wake Word</string>
+    <string name="notif_channel_name">SONA AI Wake Word</string>
+    <string name="notif_listening_title">Listening Active · Waiting for Hello Sona</string>
+    <string name="notif_listening_body">Microphone session active (Speech-Recognition Fallback).</string>
+    <string name="notif_locked_body">Screen locked. Wake word continues only where Android permits.</string>
+    <string name="notif_paused_title">SONA AI Assistant Paused</string>
+    <string name="notif_paused_body">Microphone released. Tap Start Listening to resume.</string>
+    <string name="input_placeholder">Message SONA AI…</string>
+    <string name="start_listening">Start Listening</string>
+    <string name="stop_listening">Stop Listening</string>
+    <string name="mute_voice">Mute Voice</string>
+    <string name="unmute_voice">Unmute Voice</string>
+    <string name="reboot_inactive_notice">Device restarted. For privacy, the microphone stayed off. Tap Start Wake Word to resume.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "SONA AI",
+  "description": "Futuristic bilingual Hindi and English AI assistant app with voice interaction, animated glowing avatar, real-time Gemini chat, and downloadable Kotlin Jetpack Compose Android Studio project.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

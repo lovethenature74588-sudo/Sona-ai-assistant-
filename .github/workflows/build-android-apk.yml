@@ -1,0 +1,82 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Ensure Android SDK 35 & licenses
+        shell: bash
+        run: |
+          SDK_MANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDK_MANAGER" ]; then
+            yes | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
+            "$SDK_MANAGER" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+          else
+            echo "Android cmdline-tools not found at $SDK_MANAGER; relying on preinstalled SDK."
+          fi
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Configure android/local.properties
+        env:
+          BACKEND_BASE_URL: ${{ vars.BACKEND_BASE_URL || 'https://ais-pre-hdw3mthdhvoectqscifd5z-207713786973.asia-northeast1.run.app' }}
+        run: |
+          cat > android/local.properties <<EOF
+          sdk.dir=${ANDROID_HOME}
+          BACKEND_BASE_URL=${BACKEND_BASE_URL}
+          EOF
+          echo "Configured BACKEND_BASE_URL=${BACKEND_BASE_URL}"
+
+      - name: Build Debug APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Verify APK output
+        run: |
+          APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$APK_PATH"
+          cp "$APK_PATH" SONA-AI-debug.apk
+          ls -lh SONA-AI-debug.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SONA-AI-debug-apk
+          path: SONA-AI-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish debug APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-debug
+          name: SONA AI Debug APK
+          body: Automatically built debug APK from the `android/` Kotlin + Jetpack Compose project.
+          prerelease: true
+          make_latest: 'false'
+          files: SONA-AI-debug.apk
